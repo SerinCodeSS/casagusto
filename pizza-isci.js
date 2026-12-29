@@ -1,5 +1,5 @@
 /* 3D pizza ayrı bir işlemci kolunda çizilir: kaydırma ve yazılar pizzayı, pizza da sayfayı bekletmez. */
-import {pizzaKur} from './pizza3d.js?v=10';
+import {pizzaKur} from './pizza3d.js?v=11';
 self.requestAnimationFrame??=f=>setTimeout(()=>f(performance.now()),16);
 let p=null;
 onmessage=async({data:{no,ad,v}})=>{try{let r;

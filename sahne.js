@@ -20,10 +20,9 @@ function yaz(i,anim){const u=P[i];sec=i;$('pad').textContent=u[0];$('pic').textC
 const canlan=()=>{[['pad',12,0],['pic',10,30],['pal',10,60]].forEach(([k,y,g])=>$(k).animate([{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}],{duration:320,delay:g,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))};
 // zemin rengi: iki katman birbirine karışır, tam ekran yeniden boyanmaz
 const kat=[0,1].map(()=>{const d=document.createElement('div');d.className='zem';yapis.prepend(d);return d});let kt=0,renk='';
-const boya=c=>{if(c===renk)return;renk=c;kt^=1;kat[kt].style.backgroundColor=c;kat[kt].style.zIndex=-1;kat[kt^1].style.zIndex=-2;if(!AZHAR)kat[kt].animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'});altSerit()};
-/* Safari alt çubuğunun arkası: ekranın altındaki bölümün rengini alır */
-const serit=document.createElement('i');serit.className='serit';serit.setAttribute('aria-hidden','true');document.body.append(serit);let altta='bas';
-const altSerit=()=>{serit.style.backgroundColor=altta==='bas'?renk:altta};
+const boya=c=>{if(c===renk)return;renk=c;kt^=1;kat[kt].style.backgroundColor=c;kat[kt].style.zIndex=-1;kat[kt^1].style.zIndex=-2;if(!AZHAR)kat[kt].animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'})};
+/* Safari alt çubuğunun rengini en alttaki sabit öğeden alır: hep üst başlıkla aynı koyu yeşil kalsın */
+const serit=document.createElement('i');serit.className='serit';serit.setAttribute('aria-hidden','true');document.body.append(serit);
 const zemin=()=>{const c=gec?ZEMIN[sec%ZEMIN.length]:KOYU;boya(c);yapis.classList.toggle('beyaz',c===BEYAZ);ustTon()}
 const ustTon=()=>$('ust').classList.toggle('dolgun',dolgun||gec);
 function pizza(i,cark){if(i===sec||doner)return;yaz(i,true);if(!cark)p3?.ittir(1.9);
@@ -68,16 +67,13 @@ function yedekAc(){if(yedekte)return;yedekte=true;yA=new Image();yB=new Image();
 function yedekYer(A,B){const k=(e,o,r,w,h)=>{const m=o.R/r;Object.assign(e.style,{width:w*m+'px',left:o.x*W-w*m/2+'px',top:o.y*H-h*m/2+'px'})};k(yA,A,520,1200,900);k(yB,B,430,900,900);
  if(g>.02&&yAd!==P[sec][0]){yAd=P[sec][0];yB.style.visibility='';yB.src=`gorsel/pizza-${slug(yAd)}.webp`;yB.alt=yAd}yA.style.opacity=g>.45?0:1;yB.style.opacity=g>.45?1:0}
 
-{const b=new Map([[$('bas'),'bas'],...[...document.querySelectorAll('main,.bowl,#iletisim,footer')].map(e=>[e,null])]);
- const ac=new Set(),g=new IntersectionObserver(l=>{for(const x of l)x.isIntersecting?ac.add(x.target):ac.delete(x.target);
-  const e=[...b.keys()].find(k=>ac.has(k));if(!e)return;let r=b.get(e);if(!r){r=getComputedStyle(e).backgroundColor;if(r==='rgba(0, 0, 0, 0)')r='#f7f0dc'}altta=r;altSerit()},{rootMargin:'-98% 0px 0px 0px'});for(const e of b.keys())g.observe(e)}
 yaz(0,false);olc();kay();
 new ResizeObserver(()=>{olc();kay();p3?.boyut(W,TH)}).observe(yapis);new ResizeObserver(()=>{olc()}).observe(document.body);
 document.fonts?.ready.then(()=>{olc();kay()});
 
 /* pizzayı ayrı kolda kur; tarayıcı desteklemiyorsa ya da kol açılamazsa sayfanın içinde çiz */
 function isciAc(ayar){return new Promise((ok,hata)=>{
- const w=new Worker(new URL('pizza-isci.js?v=10',import.meta.url),{type:'module'}),bekleyen=new Map();let no=0,olay=()=>{};
+ const w=new Worker(new URL('pizza-isci.js?v=11',import.meta.url),{type:'module'}),bekleyen=new Map();let no=0,olay=()=>{};
  const yolla=(ad,v,cevap,tasi=[])=>{if(!cevap){w.postMessage({ad,v},tasi);return}const n=++no;return new Promise((a,b)=>{bekleyen.set(n,[a,b]);w.postMessage({no:n,ad,v},tasi)})};
  w.onmessage=({data:d})=>{if(d.olay)return olay();const b=bekleyen.get(d.no);if(!b)return;bekleyen.delete(d.no);d.hata?b[1](new Error(d.hata)):b[0](d.r)};
  w.onerror=e=>{e.preventDefault?.();const h=new Error('işçi: '+(e.message||'açılamadı'));hata(h);for(const b of bekleyen.values())b[1](h)};
@@ -88,7 +84,7 @@ function isciAc(ayar){return new Promise((ok,hata)=>{
 const isciOlur=()=>{try{if(!self.Worker||!self.OffscreenCanvas||!kanvas.transferControlToOffscreen)return false;const g=new OffscreenCanvas(2,2).getContext('webgl2');g?.getExtension('WEBGL_lose_context')?.loseContext();return!!g}catch{return false}};
 async function pizzaAc(ayar){
  if(isciOlur())try{const k=await isciAc(ayar);kok.dataset.kol='ayri';return k}catch(e){console.warn('ayrı kol açılamadı, sayfada çiziliyor',e);const y=kanvas.cloneNode();kanvas.replaceWith(y);kanvas=y}
- const [{pizzaKur}]=await Promise.all([import('./pizza3d.js?v=10'),import('./kutuphane/three.parca.js?v=10')]);return pizzaKur(kanvas,ayar)}
+ const [{pizzaKur}]=await Promise.all([import('./pizza3d.js?v=11'),import('./kutuphane/three.parca.js?v=11')]);return pizzaKur(kanvas,ayar)}
 function parmakBagla(k){let b=null;const yolla=(tip,e)=>k.parmak(tip,e.clientX-b.left,e.clientY-b.top,performance.now());
  kanvas.addEventListener('pointerdown',e=>{b=kanvas.getBoundingClientRect();try{kanvas.setPointerCapture(e.pointerId)}catch{}yolla('bas',e)});
  kanvas.addEventListener('pointermove',e=>{if(b)yolla('git',e)});
