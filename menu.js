@@ -1,10 +1,13 @@
 /* CASA GUSTO MENÜSÜ
+   Pizza içerikleri 3D pizzayı da besler: buraya yazılan malzeme pizzanın üstüne düşer.
    Fiyat ya da ürün değiştirmek için yalnız bu dosya düzenlenir.
    Ürün: [ad, fiyat, içerik, kalori, alerjenler, not]
    Alerjenler: G gluten, S süt, Y yumurta, A sert kabuklu yemiş, B balık, Soya, Kereviz, Susam, Hardal (boşlukla ayrılır)
    Alerjen alanı: "" = yalnız not yazılır, "-" = alerjen içermez, yazılmamış = bölüm hiç görünmez
    uyari: kategori başlığının altında çıkan alerjen notu */
-const CALISMA = "Pazartesi–Cumartesi: 09.00–20.00\nPazar: Kapalı";
+/* Çalışma saatleri: Pazar'dan Cumartesi'ye 7 gün. [açılış, kapanış] ya da kapalıysa null.
+   "Şu an açık" yazısı ve hafta çizelgesi buradan hesaplanır. */
+const SAATLER = [null,[9,20],[9,20],[9,20],[9,20],[9,20],[9,20]];
 const FIYAT_NOTU = "Bu menüdeki fiyatlar Ekim 2026 itibarıyla geçerlidir.";
 const MENU = [
  {id:"pizza", ad:"Pizza", alt:"İtalyan ruhu, her dilimde.", simge:"pizza", urunler:[
@@ -17,35 +20,35 @@ const MENU = [
   ["Füme Kaburga",550,"Mozzarella · Füme kaburga · Parmesan · Roka · Kuru domates","≈ 1.050 kcal","G S"]]},
  {id:"pasta", ad:"Pasta", alt:"İtalya’dan sofranıza.", simge:"pasta", urunler:[
   ["Penne Alfredo",295,"","≈ 850 kcal","G S"],
-  ["Bolonez Soslu Linguine",350,"","≈ 800 kcal","G Y","🌾 G · 🥚 Y (kullanılan makarnaya bağlı)"],
+  ["Bolonez Soslu Linguine",350,"","≈ 800 kcal","G Y","Kullanılan makarnaya göre değişebilir."],
   ["Pesto Tavuklu Penne",295,"","≈ 900 kcal","G S A"],
   ["Mac & Cheese, Çıtır Tavuklu",295,"","≈ 1.050 kcal","G S Y"]]},
  {id:"salad", ad:"Salata", alt:"Taze, renkli, lezzetli.", simge:"salad", urunler:[
   ["Sezar Salata",275,"","≈ 550 kcal","G S Y B"],
-  ["Akdeniz Salata",250,"","≈ 350 kcal","S","🥛 S (peynir kullanılıyorsa)"]]},
+  ["Akdeniz Salata",250,"","≈ 350 kcal","S","Peynir kullanılıyorsa."]]},
  {id:"bowl", ad:"Bowl", alt:"Sevdiğiniz lezzetler bir arada.", simge:"bowl", urunler:[
   ["Standart Bowl",295,"150 g tavuk · 250 g basmati pilav · 2 çeşit meze · 4 çeşit garnitür","≈ 750 kcal","","Seçilen meze ve soslara göre değişebilir."],
   ["Bol Bol Bowl",375,"250 g tavuk · 350 g basmati pilav · 3 çeşit meze · 5 çeşit garnitür","≈ 1.050 kcal","","Seçilen meze ve soslara göre değişebilir."],
   ["Sporcu Bowl",350,"300 g marine ızgara tavuk · 200 g basmati pilav · 2 meze · 5 garnitür","≈ 750 kcal","","Marine sosu ve seçilen mezeye göre değişebilir."],
-  ["Çıtır Bowl",350,"Çıtır ürün · Kaşık patates","≈ 850 kcal","G Y","🌾 G · 🥚 Y (çıtır ürünün içeriğine göre)"]],
+  ["Çıtır Bowl",350,"Çıtır ürün · Kaşık patates","≈ 850 kcal","G Y","Çıtır ürünün içeriğine göre değişebilir."]],
   ekler:[
   {ad:"Mezeler", urunler:[
    ["Haydari",null,"","≈ 180 kcal / porsiyon","S"],
-   ["Havuç Tarator",null,"","≈ 220 kcal / porsiyon","S A","🥛 S · 🌰 A (tarife göre)"],
-   ["Enginar Salatası",null,"Enginar kalbi · Havuç · Bezelye · Patates · Dereotu · Limon · Zeytinyağı","≈ 150 kcal / porsiyon","Soya Kereviz","🌱 Soya · 🌿 Kereviz (hazır garnitür veya sos içeriğine göre iz içerebilir)"],
-   ["Rus Salatası",null,"","≈ 250 kcal / porsiyon","S Y","🥚 Y · 🥛 S (mayonez/reçeteye göre)"],
-   ["Avokado Salatası",null,"Avokado · Akdeniz yeşillikleri · Çeri domates · Salatalık · Zeytinyağı · Limon sosu","≈ 230 kcal / porsiyon","A","🌰 A (ceviz veya fındık ekleniyorsa)"],
-   ["Babagannuş",null,"Közlenmiş patlıcan · Közlenmiş biber · Domates · Sarımsak · Zeytinyağı · Nar ekşisi · Baharatlar","≈ 120 kcal / porsiyon","Susam","○ Susam (tahin ilave ediliyorsa)"],
+   ["Havuç Tarator",null,"","≈ 220 kcal / porsiyon","S A","Tarife göre değişebilir."],
+   ["Enginar Salatası",null,"Enginar kalbi · Havuç · Bezelye · Patates · Dereotu · Limon · Zeytinyağı","≈ 150 kcal / porsiyon","Soya Kereviz","Hazır garnitür veya sos içeriğine göre iz içerebilir."],
+   ["Rus Salatası",null,"","≈ 250 kcal / porsiyon","S Y","Mayoneze ve reçeteye göre değişebilir."],
+   ["Avokado Salatası",null,"Avokado · Akdeniz yeşillikleri · Çeri domates · Salatalık · Zeytinyağı · Limon sosu","≈ 230 kcal / porsiyon","A","Ceviz veya fındık ekleniyorsa."],
+   ["Babagannuş",null,"Közlenmiş patlıcan · Közlenmiş biber · Domates · Sarımsak · Zeytinyağı · Nar ekşisi · Baharatlar","≈ 120 kcal / porsiyon","Susam","Tahin ekleniyorsa."],
    ["Hint Usulü Raita",null,"","≈ 150 kcal / porsiyon","S"],
    ["Yoğurtlu Köz Patlıcan",null,"","≈ 180 kcal / porsiyon","S"]]},
   {ad:"Garnitürler", liste:["Çeri Domates","Mısır","Kornişon Turşu","Haşlanmış Nohut","Bezelye","Siyah Zeytin","Yeşil Zeytin","Közlenmiş Kapya","Brokoli","Jalapeño Turşusu","Salatalık","Pancar Turşusu"]},
   {ad:"Tavuk", urunler:[
    ["Izgara Marine Tavuk Göğsü",null,"","≈ 500 kcal","","Kullanılan marinasyona göre değişebilir."],
    ["Soya Soslu Tavuk",null,"","≈ 650 kcal","G Soya"],
-   ["BBQ Soslu Tavuk",null,"","≈ 650 kcal","G Hardal","🌾 G (sos içeriğine göre) · 🟡 Hardal (sos içeriğine göre)"],
+   ["BBQ Soslu Tavuk",null,"","≈ 650 kcal","G Hardal","Sosun içeriğine göre değişebilir."],
    ["Kremalı Mantarlı Tavuk",null,"","≈ 750 kcal","S"],
    ["Sweet Chili Soslu Tavuk",null,"","≈ 700 kcal","","Kullanılan sweet chili sosun etiketine göre."],
-   ["Köri Soslu Tavuk",null,"","≈ 650 kcal","S","🥛 S (krema kullanıyor)"]]}]},
+   ["Köri Soslu Tavuk",null,"","≈ 650 kcal","S","Krema kullanılıyor."]]}]},
  {id:"crispy", ad:"Çıtırlar", alt:"Çıtır çıtır mutluluk.", simge:"crispy", urunler:[
   ["Çıtır Şnitzel Tabağı",395,"","≈ 900 kcal","G Y"],
   ["Çıtır Fingers Tabağı",425,"","≈ 850 kcal","G Y"],
