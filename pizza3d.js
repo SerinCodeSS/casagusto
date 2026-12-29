@@ -1,7 +1,7 @@
 /* CASA GUSTO 3D PİZZA
    Malzemeler menu.js'deki içerik satırından okunur: menüde içerik değişirse pizzanın üstü de değişir.
    Tanıdığı malzemeler aşağıdaki TANI listesindedir. */
-import * as T from './kutuphane/three.parca.js?v=7';
+import * as T from './kutuphane/three.parca.js?v=8';
 
 const R=3, IC=2.42, UST=.15;
 const DILIM=Math.PI/4, DA=Math.PI*.29;               // dilim genişliği ve ortası
@@ -104,6 +104,29 @@ let HAFIF=false;   // telefonda ikinci parlaklık katmanı çizilmez, yüzey bir
 const mat=o=>{const{roughness:_,clearcoat:_c,clearcoatRoughness:_r,...k}=o,m=new T.MeshLambertMaterial({side:T.DoubleSide,...k});m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_begin>','#include <lights_fragment_begin>\nirradiance+=vec3(.78,.60,.44)*(.72+.28*normalize((vec4(normal,0.)*viewMatrix).xyz).y);')};return m};
 const M=o=>{if(HAFIF&&(o.roughness>=.5))return mat(o);const{clearcoat:c=0,clearcoatRoughness:_,...k}=o,b={side:T.DoubleSide,roughness:.5,...k};return HAFIF?new T.MeshStandardMaterial({...b,roughness:Math.max(.12,b.roughness-c*.16)}):new T.MeshPhysicalMaterial({...o,...b,clearcoat:c})};
 
+/* ---- fotoğraf malzemeler: gorsel/malzeme.webp içindeki 3x3 kare; her karenin kabartması aşağıda ----
+   resim inmezse alttaki çizim malzemeler kullanılır */
+const RESIM=(async()=>{const i=new Image();i.src=new URL('gorsel/malzeme.webp?v=8',import.meta.url).href;await i.decode();return i})().catch(()=>null);
+const KAB={"pepperoni":"000000000000000000000015897510000000006bcaaacc600000006baaaabccb4000006aaabbccbbba20002baabccccbbba80006aaadeedcaaba93007abcddedaaabba7009aabcdcbaaaabb9008abbbb9999abcda005bcbbaa999acdd8001ccbaaaa9abded40006babaa9abdedb100005abaabbdddb300000038aabcdcb40000000004789961000000000000000000000|07e01ff83ffc7ffefffeffffffffffffffffffffffff7fff7ffe3ffe1ffc07f0","sucuk":"000000000000000000000013788400000000007aaabaa8500000007aaabbbbab9000007aabbbbbccdc40002aabdcbccbbcc90005aabcccccbbbcb3008bcccdccbbbbaa7008ccccdcbbabbba7007bccccbaabbbba6007bbbbbbbbacbbb5002abbbaabccdcca10005ababbbbdecc60000089aabbccdc7000000079aacddc4000000000269b9610000000000000000000000|07e01ff83ffc7ffefffefffffffffffffffffffffffffffe7ffe3ffc1ff80fe0","mozzarella":"00000000000000000000001100132100000002577546876300000469aba9aba861000159acdddddca8400038bcdddeeddca500038cecdedccdca500016adeddcabdc95000049deedb9adda5100059deedbbbbdb720027bdddddddcdb830028cdcbdddddc9720016acdcdbbbbb840000489bba877786200002457763113210000000022100000000000000000000000000|1ef87ffc7ffefffeffffffffffffffffffffffffffffffffffff7ffe7ffc1f00","feslegen":"0000000000000000000232210000000000003888653100000000039ccca763000000004addecab74100000049cccbbdb8410000028decacdca730000027cecbcdcba610000059bbabcbbb720000048abbbaabc730000015bdecbaaa73000000379bbbba9720000000368abaa8400000000135788762000000000012332110000000000000000000000000000000000000|7e007fc07ff07ff87ffc7ffc7ffe7ffe7ffe3ffe3ffe1ffe1ffe0ffc03fe0006","roka":"00000000000000000000000000000141000000000000217700000000000016694000000000220289961000000003503974000000000005169200000000000058ba54300000003003a6232000000002318700000000000005ab721000000000005821331000000000180000000000000038600000000000000420000000000000011000000000000000000000000000000|001e007e02fc07fe07fe07f803fc1bfc1ff81fe00ff00ff03c003e0038006000","hindi":"00000000000000000000000000003000000000000001574100000000001269a85100000024777acca8400000038ccccdcbb720000028cddddcb9400000049cddddb9510000048bdddddb830000038bdddddda720000269cddddcb96100001689aabbb964000000279bdba86310000000479b8421000000000026730000000000000013000000000000000000000000000|003800fc07fe1ffe1fff1fff1fff3ffe7ffcfffcfffcfff87ff83fe01f000e00","mantar":"000000000000000000000000001100000000000135799741000000058acdeedc72000017bddddddddd700006ceddddcbbcca3002aedcddedb99ab5005ccbacdddcaaaa4006cb99cddccdda71004aa9bcccccc841000179adcdcdc9200000025568bcdd91000000000017ceda3000000000004bb9730000000000026410000000000000000000000000000000000000000|00e00ffc1ffe7ffe7ffffffffffffffffffffffefff87ff807f803f803e00300","kaburga":"0000000000000000000000000000000000000000200010000000000002100065100000015514146a940000027a9449aca610000037abbbbdc930000000237cccdba61100012327ccdcaaa60000000057cccaaba4000001335acb9bcc920001788ab989abb60000059a8723697310000014422010250000000000200000100000000000000000000000000000000000000|0060066007fc3ffc7ffc7ffd7ffffffeffff3fff7fff7ffe7ffe3ffc061c0600","domates":"000000000000000000000000001210000000000001355420000000000246787530000000025689bb9530000002568abed974000001578abceb98510000367abbcbaa8400002579bbbaaa8630000369bbbbaa9851000047abcba998620000148abaa99863000000479a9988630000000146887652000000000135643100000000000011000000000000000000000000000|00f003f807fc0ffe1fff3fff3fff7fff7ffefffefffcfffcfff87ff03fc01f00"};
+let ATLAS=null;
+// en: yarı genişlik, yuk: kabartma yüksekliği, kiv: kenarların kalkması, bur: boyuna kıvrım
+function foto(ad,en,yuk,kiv=0,bur=0){const sira=Object.keys(KAB).indexOf(ad),[h,m]=KAB[ad].split('|'),a=HAFIF?2:1,n=16/a,p=[],uv=[],ix=[],dolu=(i,j)=>{for(let y=0;y<a;y++)for(let x=0;x<a;x++)if(parseInt(m.substr((j*a+y)*4,4),16)>>(15-i*a-x)&1)return true};
+ for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const x=i/n*2-1,z=j/n*2-1;p.push(x*en,parseInt(h[j*a*17+i*a],16)/15*yuk+kiv*(x*x+z*z)+bur*Math.sin((x-z)*2.2+.5)*(.3+Math.abs(x+z)*.5),z*en);uv.push((sira%3+i/n)/3,1-((sira/3|0)+j/n)/3)}
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(dolu(i,j)){const k=j*(n+1)+i;ix.push(k,k+n+1,k+1,k+1,k+n+1,k+n+2)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return g}
+// kenarlar yumuşak kesilir; saydamlık sayfa zeminini göstermesin diye alfa toplanır (5: özel karışım, 100: topla, 201: bir, 200: sıfır)
+const FM=(roughness,clearcoat=0)=>M({map:ATLAS,emissive:C('#ffe9d2').multiplyScalar(.17),emissiveMap:ATLAS,alphaTest:.5,alphaToCoverage:true,blending:5,blendEquation:100,blendSrc:201,blendDst:200,blendSrcAlpha:201,blendDstAlpha:201,roughness,clearcoat});
+const FOTO={
+ feslegen:()=>({g:foto('feslegen',.47,.07,.05,.055),m:FM(.55,.1),n:9,b:[.85,1.2],r:['#dde6cf','#cddbbd','#eaf0de'],ara:.75,yat:.16,y:.07}),
+ roka:()=>({g:foto('roka',.6,.05,.05,.06),m:FM(.5),n:24,b:[.7,1.05],r:['#ffffff','#e6f0d8','#f4fae8'],ara:.32,yat:.34,y:.11}),
+ mozzarella:()=>({g:foto('mozzarella',.47,.09),m:FM(.3,.4),n:11,b:[.6,1.15],r:['#f6efe2','#fff6e6','#efe4d0'],ara:1,yat:.03,y:.045}),
+ hindi:()=>({g:foto('hindi',.62,.17,.02),m:FM(.42,.2),n:9,b:[.85,1.1],r:['#ffffff','#fff2ee'],ara:1,yat:.08,y:.06}),
+ mantar:()=>({g:foto('mantar',.40,.075),m:FM(.5),n:19,b:[.85,1.2],r:['#ffffff','#f6ead8','#ead9c2'],ara:.72,yat:.16,y:.07}),
+ pepperoni:()=>({g:foto('pepperoni',.43,.045,.045,.012),m:FM(.42,.3),n:15,b:[.92,1.08],r:['#e9d2cb','#dcc0b8','#f0dcd4'],ara:.86,yat:.08,y:.06}),
+ sucuk:()=>({g:foto('sucuk',.27,.05,.02,.01),m:FM(.4,.3),n:14,b:[.88,1.1],r:['#e2cfca','#d3bcb6'],ara:.6,yat:.12,y:.075}),
+ kaburga:()=>({g:foto('kaburga',.47,.17),m:FM(.42,.15),n:17,b:[.85,1.2],r:['#ffffff','#f3e3da','#ffeee4'],ara:.72,yat:.1,y:.05}),
+ domates:()=>({g:foto('domates',.29,.11),m:FM(.28,.5),n:12,b:[.85,1.2],r:['#ffffff','#f4dcd6'],ara:.7,yat:.2,y:.07})
+};
 /* her malzeme: geometri, yüzey, adet, boy aralığı, renkler, ara (çakışma), yatıklık */
 const KUR={
  feslegen:()=>({g:yaprak(.34,.86),m:M({vertexColors:true,roughness:.38,clearcoat:.35,clearcoatRoughness:.4}),n:9,b:[.85,1.25],r:['#2f7a1f','#3f8f27','#256b1c'],ara:.75,yat:.22,y:.02}),
@@ -142,11 +165,12 @@ export async function pizzaKur(kanvas,{hafif=false,hareketsiz=false}={}){HAFIF=h
  // stüdyo ışığı: birkaç parlak panelden ortam haritası
  {const e=new T.Scene();e.background=C('#2c2620');const pn=(x,y,z,w,h,c,s)=>{const q=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:C(c).multiplyScalar(s),side:T.DoubleSide}));q.position.set(x,y,z);q.lookAt(0,0,0);e.add(q)};
   pn(-5,7,-4,7,3.5,'#fff1dc',9);pn(7,5,-3,2.5,5,'#ffe2bd',6);pn(0,9,3,6,2,'#ffffff',3);pn(-7,3,5,3,3,'#ffd9b0',2.2);pn(0,-6,0,14,14,'#5a3a20',.7);
-  const pm=new T.PMREMGenerator(cz);sh.environment=pm.fromScene(e,.03).texture;sh.environmentIntensity=.5;pm.dispose()}
- const gun=new T.DirectionalLight('#fff0dc',3.1);gun.position.set(-4.6,8.2,-3.6);gun.castShadow=true;const go=gun.shadow;go.mapSize.set(hafif?1024:2048,hafif?1024:2048);Object.assign(go.camera,{left:-5,right:5,top:5,bottom:-5,near:1,far:22});go.bias=-.0012;go.normalBias=.045;go.radius=5;go.intensity=.82;sh.add(gun);sh.add(new T.HemisphereLight('#ffe6c4','#d98a4a',.85));
- const yan=new T.DirectionalLight('#ffc38a',.8);yan.position.set(6,3,4);if(!hafif)sh.add(yan);else gun.intensity=3.4;
+  const pm=new T.PMREMGenerator(cz);sh.environment=pm.fromScene(e,.03).texture;sh.environmentIntensity=.36;pm.dispose()}
+ const gun=new T.DirectionalLight('#fff0dc',3.7);gun.position.set(-5.4,7,-4.2);gun.castShadow=true;const go=gun.shadow;go.mapSize.set(hafif?1024:2048,hafif?1024:2048);Object.assign(go.camera,{left:-5,right:5,top:5,bottom:-5,near:1,far:22});go.bias=-.0009;go.normalBias=.03;go.radius=2.4;go.intensity=.94;sh.add(gun);sh.add(new T.HemisphereLight('#ffe6c4','#d98a4a',.58));
+ const yan=new T.DirectionalLight('#ffc38a',.8);yan.position.set(6,3,4);if(!hafif)sh.add(yan);else gun.intensity=4;
 
  await nefes();U.uD.value=await doku(hafif?320:512);await nefes();
+ {const r=await RESIM;if(r){ATLAS=new T.CanvasTexture(r);ATLAS.colorSpace=T.SRGBColorSpace;ATLAS.anisotropy=4;cz.initTexture(ATLAS)}}
  const kok=new T.Group();sh.add(kok);                         // tahta + pizza
  const tahtaT=tuval(hafif?512:1024,hafif?512:1024,(c,w)=>{c.scale(w/1024,w/1024);w=1024;const r=zar(3);c.fillStyle='#8a5a33';c.fillRect(0,0,w,w);for(let y=0;y<w;y+=3){const k=fbm(3,y*.035,4);c.fillStyle=`rgba(${k>.5?'196,140,88':'70,38,18'},${Math.abs(k-.5)*1.5})`;c.fillRect(0,y,w,3)}
   c.lineWidth=1.3;for(let i=0;i<190;i++){let y=r()*w;c.strokeStyle=`rgba(58,30,14,${.08+r()*.3})`;c.beginPath();c.moveTo(0,y);for(let x=0;x<=w;x+=32)c.lineTo(x,y+(fbm(x*.004+i,i,2)-.5)*26);c.stroke()}
@@ -176,7 +200,7 @@ export async function pizzaKur(kanvas,{hafif=false,hareketsiz=false}={}){HAFIF=h
 
  /* malzemeler: her türün birden çok takımı olabilir; eski takım savrulurken yenisi aynı anda düşer, hamur hiç boş kalmaz */
  const sablon={},havuz=[];let sahne=[];
- const kalip=ad=>sablon[ad]||(sablon[ad]=KUR[ad]());
+ const kalip=ad=>sablon[ad]||(sablon[ad]=(ATLAS&&FOTO[ad]||KUR[ad])());
  function takim(ad){let K=havuz.find(x=>x.ad===ad&&!x.dolu);
   if(!K&&havuz.filter(x=>x.ad===ad).length>2){K=havuz.find(x=>x.ad===ad&&giden.has(x));if(K)birak(K)}
   if(!K){const k=kalip(ad),q=new T.InstancedMesh(k.g,k.m,k.n),r=zar(ad.length*97+k.n);q.castShadow=q.receiveShadow=true;q.frustumCulled=false;q.visible=false;for(let i=0;i<k.n;i++)q.setColorAt(i,C(k.r[i%k.r.length]).offsetHSL(0,0,(r()-.5)*.05));piz.add(q);K={ad,k,q,p:[],dolu:false};havuz.push(K)}

@@ -68,7 +68,7 @@ async function ucBoyut(){
  const gecikti=setTimeout(yedekAc,2600);
  try{
   // iki dosya aynı anda iner
-  const [{pizzaKur}]=await Promise.all([import('./pizza3d.js?v=7'),import('./kutuphane/three.parca.js?v=7')]);
+  const [{pizzaKur}]=await Promise.all([import('./pizza3d.js?v=8'),import('./kutuphane/three.parca.js?v=8')]);
   const k=await pizzaKur(kanvas,{hafif:Math.min(innerWidth,innerHeight)<700||matchMedia('(pointer:coarse)').matches});
   k.boyut(W,TH);await k.hazirla(P[sec][2]);clearTimeout(gecikti);p3=k;yer();
   k.hazir(()=>{const ilk=!hazir;hazir=true;yer();if(ilk){if(yedekte){yedekte=false;$('yedek').hidden=true}k.isit(P.map(u=>u[2]))}});
