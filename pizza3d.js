@@ -1,7 +1,7 @@
 /* CASA GUSTO 3D PİZZA
    Malzemeler menu.js'deki içerik satırından okunur: menüde içerik değişirse pizzanın üstü de değişir.
    Tanıdığı malzemeler aşağıdaki TANI listesindedir. */
-import * as T from './kutuphane/three.parca.js?v=8';
+import * as T from './kutuphane/three.parca.js?v=9';
 
 const R=3, IC=2.42, UST=.15;
 const DILIM=Math.PI/4, DA=Math.PI*.29;               // dilim genişliği ve ortası
@@ -106,16 +106,31 @@ const M=o=>{if(HAFIF&&(o.roughness>=.5))return mat(o);const{clearcoat:c=0,clearc
 
 /* ---- fotoğraf malzemeler: gorsel/malzeme.webp içindeki 3x3 kare; her karenin kabartması aşağıda ----
    resim inmezse alttaki çizim malzemeler kullanılır */
-const RESIM=(async()=>{const i=new Image();i.src=new URL('gorsel/malzeme.webp?v=8',import.meta.url).href;await i.decode();return i})().catch(()=>null);
-const KAB={"pepperoni":"000000000000000000000015897510000000006bcaaacc600000006baaaabccb4000006aaabbccbbba20002baabccccbbba80006aaadeedcaaba93007abcddedaaabba7009aabcdcbaaaabb9008abbbb9999abcda005bcbbaa999acdd8001ccbaaaa9abded40006babaa9abdedb100005abaabbdddb300000038aabcdcb40000000004789961000000000000000000000|07e01ff83ffc7ffefffeffffffffffffffffffffffff7fff7ffe3ffe1ffc07f0","sucuk":"000000000000000000000013788400000000007aaabaa8500000007aaabbbbab9000007aabbbbbccdc40002aabdcbccbbcc90005aabcccccbbbcb3008bcccdccbbbbaa7008ccccdcbbabbba7007bccccbaabbbba6007bbbbbbbbacbbb5002abbbaabccdcca10005ababbbbdecc60000089aabbccdc7000000079aacddc4000000000269b9610000000000000000000000|07e01ff83ffc7ffefffefffffffffffffffffffffffffffe7ffe3ffc1ff80fe0","mozzarella":"00000000000000000000001100132100000002577546876300000469aba9aba861000159acdddddca8400038bcdddeeddca500038cecdedccdca500016adeddcabdc95000049deedb9adda5100059deedbbbbdb720027bdddddddcdb830028cdcbdddddc9720016acdcdbbbbb840000489bba877786200002457763113210000000022100000000000000000000000000|1ef87ffc7ffefffeffffffffffffffffffffffffffffffffffff7ffe7ffc1f00","feslegen":"0000000000000000000232210000000000003888653100000000039ccca763000000004addecab74100000049cccbbdb8410000028decacdca730000027cecbcdcba610000059bbabcbbb720000048abbbaabc730000015bdecbaaa73000000379bbbba9720000000368abaa8400000000135788762000000000012332110000000000000000000000000000000000000|7e007fc07ff07ff87ffc7ffc7ffe7ffe7ffe3ffe3ffe1ffe1ffe0ffc03fe0006","roka":"00000000000000000000000000000141000000000000217700000000000016694000000000220289961000000003503974000000000005169200000000000058ba54300000003003a6232000000002318700000000000005ab721000000000005821331000000000180000000000000038600000000000000420000000000000011000000000000000000000000000000|001e007e02fc07fe07fe07f803fc1bfc1ff81fe00ff00ff03c003e0038006000","hindi":"00000000000000000000000000003000000000000001574100000000001269a85100000024777acca8400000038ccccdcbb720000028cddddcb9400000049cddddb9510000048bdddddb830000038bdddddda720000269cddddcb96100001689aabbb964000000279bdba86310000000479b8421000000000026730000000000000013000000000000000000000000000|003800fc07fe1ffe1fff1fff1fff3ffe7ffcfffcfffcfff87ff83fe01f000e00","mantar":"000000000000000000000000001100000000000135799741000000058acdeedc72000017bddddddddd700006ceddddcbbcca3002aedcddedb99ab5005ccbacdddcaaaa4006cb99cddccdda71004aa9bcccccc841000179adcdcdc9200000025568bcdd91000000000017ceda3000000000004bb9730000000000026410000000000000000000000000000000000000000|00e00ffc1ffe7ffe7ffffffffffffffffffffffefff87ff807f803f803e00300","kaburga":"0000000000000000000000000000000000000000200010000000000002100065100000015514146a940000027a9449aca610000037abbbbdc930000000237cccdba61100012327ccdcaaa60000000057cccaaba4000001335acb9bcc920001788ab989abb60000059a8723697310000014422010250000000000200000100000000000000000000000000000000000000|0060066007fc3ffc7ffc7ffd7ffffffeffff3fff7fff7ffe7ffe3ffc061c0600","domates":"000000000000000000000000001210000000000001355420000000000246787530000000025689bb9530000002568abed974000001578abceb98510000367abbcbaa8400002579bbbaaa8630000369bbbbaa9851000047abcba998620000148abaa99863000000479a9988630000000146887652000000000135643100000000000011000000000000000000000000000|00f003f807fc0ffe1fff3fff3fff7fff7ffefffefffcfffcfff87ff03fc01f00"};
-let ATLAS=null;
+const indir=ad=>(async()=>{const i=new Image();i.src=new URL('gorsel/'+ad+'?v=9',import.meta.url).href;await i.decode();return i})().catch(()=>null);
+const RESIM=indir('malzeme.webp');   // ikinci resim (malzeme2.webp) açılış bittikten sonra iner
+const KAB={"pepperoni":"000000000000000000000015897510000000006bcaaacc600000006baaaabccb4000006aaabbccbbba20002baabccccbbba80006aaadeedcaaba93007abcddedaaabba7009aabcdcbaaaabb9008abbbb9999abcda005bcbbaa999acdd8001ccbaaaa9abded40006babaa9abdedb100005abaabbdddb300000038aabcdcb40000000004789961000000000000000000000|07e01ff83ffc7ffefffeffffffffffffffffffffffff7fff7ffe3ffe1ffc07f0","sucuk":"000000000000000000000013788400000000007aaabaa8500000007aaabbbbab9000007aabbbbbccdc40002aabdcbccbbcc90005aabcccccbbbcb3008bcccdccbbbbaa7008ccccdcbbabbba7007bccccbaabbbba6007bbbbbbbbacbbb5002abbbaabccdcca10005ababbbbdecc60000089aabbccdc7000000079aacddc4000000000269b9610000000000000000000000|07e01ff83ffc7ffefffefffffffffffffffffffffffffffe7ffe3ffc1ff80fe0","mozzarella":"00000000000000000000001100132100000002577546876300000469aba9aba861000159acdddddca8400038bcdddeeddca500038cecdedccdca500016adeddcabdc95000049deedb9adda5100059deedbbbbdb720027bdddddddcdb830028cdcbdddddc9720016acdcdbbbbb840000489bba877786200002457763113210000000022100000000000000000000000000|1ef87ffc7ffefffeffffffffffffffffffffffffffffffffffff7ffe7ffc1f00","feslegen":"0000000000000000000232210000000000003888653100000000039ccca763000000004addecab74100000049cccbbdb8410000028decacdca730000027cecbcdcba610000059bbabcbbb720000048abbbaabc730000015bdecbaaa73000000379bbbba9720000000368abaa8400000000135788762000000000012332110000000000000000000000000000000000000|7e007fc07ff07ff87ffc7ffc7ffe7ffe7ffe3ffe3ffe1ffe1ffe0ffc03fe0006","roka":"00000000000000000000000000000141000000000000217700000000000016694000000000220289961000000003503974000000000005169200000000000058ba54300000003003a6232000000002318700000000000005ab721000000000005821331000000000180000000000000038600000000000000420000000000000011000000000000000000000000000000|001e007e02fc07fe07fe07f803fc1bfc1ff81fe00ff00ff03c003e0038006000","hindi":"00000000000000000000000000003000000000000001574100000000001269a85100000024777acca8400000038ccccdcbb720000028cddddcb9400000049cddddb9510000048bdddddb830000038bdddddda720000269cddddcb96100001689aabbb964000000279bdba86310000000479b8421000000000026730000000000000013000000000000000000000000000|003800fc07fe1ffe1fff1fff1fff3ffe7ffcfffcfffcfff87ff83fe01f000e00","mantar":"000000000000000000000000001100000000000135799741000000058acdeedc72000017bddddddddd700006ceddddcbbcca3002aedcddedb99ab5005ccbacdddcaaaa4006cb99cddccdda71004aa9bcccccc841000179adcdcdc9200000025568bcdd91000000000017ceda3000000000004bb9730000000000026410000000000000000000000000000000000000000|00e00ffc1ffe7ffe7ffffffffffffffffffffffefff87ff807f803f803e00300","kaburga":"0000000000000000000000000000000000000000200010000000000002100065100000015514146a940000027a9449aca610000037abbbbdc930000000237cccdba61100012327ccdcaaa60000000057cccaaba4000001335acb9bcc920001788ab989abb60000059a8723697310000014422010250000000000200000100000000000000000000000000000000000000|0060066007fc3ffc7ffc7ffd7ffffffeffff3fff7fff7ffe7ffe3ffc061c0600","domates":"000000000000000000000000001210000000000001355420000000000246787530000000025689bb9530000002568abed974000001578abceb98510000367abbcbaa8400002579bbbaaa8630000369bbbbaa9851000047abcba998620000148abaa99863000000479a9988630000000146887652000000000135643100000000000011000000000000000000000000000|00f003f807fc0ffe1fff3fff3fff7fff7ffefffefffcfffcfff87ff03fc01f00","burrata":"0000000000000000000000013310000000000001578500000000000048bb85300000000157adca864100000159bcbcb98851000038cdc9999aa7300005adedbbabcc9500017beededdddda610017bddeeeeddca610016addedddddc85000049cdedddcca730000269cccccba851000003689aaa9752000000024567654200000000001222100000000000000000000000|07c00fe01ff83ffc7ffe7ffeffffffffffffffffffff7ffe7ffe3ffc1ff80ff0","ricotta":"00000000000000000000000001310000000000124457643000000016788aba96100000027abcddcb83000000058ceecbb9520000047beedbcdb86100247adeedcdedb720027bcededcdeeb720017bdeedccded9510005acdedcccdb85000049bcdeeeec9840000258abccbb9861000001369aa97753000000003567533100000000000121000000000000000000000000|01e01ff83ffc3ffc3ffe3fffffffffffffffffffffff7ffe7ffe3ffe0ff807c0","gorgonzola":"000000000000000000000000000000000000000000054000000000000004bb400000005760029eeb30000008c9229deec8200000279aabcdddd910000005dccddcded70000005aacdddeeeb200000048ceedbdda200022105baccabba50007a8319bddaaa72005bba8458cba940000148a600168620000000144110010000000000000000000000000000000000000000|000000e001f07bf87ffc7ffc7ffe1fff1fff7fff7ffffffffffcfff83f600000","parmesan":"0000000000000000000000030000000000000009b2000350000000008d8024bb1000000003ddbccc50000037401ceeec91000008ddbadeedcb80000015bedcddccdc54000001addddcbccaa500002aeebccaa998400029decabaa98800001adb9baa9a8130000057108a98aa20000000000aa617b80000000002a90006300000000000200000000000000000000000000|06000f380ffc0ffcfff8fff8fffe7fff3fff7ffffffcfffc77f80ff80f380300","kabak":"0000000000000000000000379a9820000000006dcdebcb500000007decbdbccda100008dedccdbceee80000acddccdbcdddb0004bcccddeeddcdb5009eedddeeeddcdd900aedbcdeedddbcea007edbceeddeddde8003cddddeedddeed5000aeddcdddcbddc10005ccdddbcddbc8000006ceeeddeec700000002bddbbdc600000000016887510000000000000000000000|0ff01ff83ffc7ffe7ffeffffffffffffffffffffffff7ffe7ffe3ffc1ff807e0","patlican":"000000000000000000000004677510000000005bcdddcb700000004cbbcedbac7000004bdddbdcbbdc50000abdedbcbcdcbb1004cbdccbdcccdbc5006dcbbbdddccdcc8008dddbcdedcbccd9006cbcccdddbacdd8004cbdedcdccdcbd5000acddcbcbdebbb10004ccbbbcbdccc6000006bbbddbbcb600000005bcddccb500000000015887510000000000000000000000|07f01ff83ffc7ffe7ffeffffffffffffffffffffffff7ffe7ffe3ffc1ff80fe0","biber":"00000000000000000000000000014200000000000002688300000000000379aa7300000000027abcca72000000028abddbb83000000278bbccdc82000002799abccda4000000169aaccda5000000037aabab96100000458bcbba95100000279bcccb84100000038acbcc8400000000059abb7300000000000588510000000000001320000000000000000000000000000|007800fc01fe03ff07ff0fff1fff3ffe7ffe7ffcfff8fff0ffe0ffc07f003c00","sogan":"0000000000000000000000279a9620000000018cccccbb70000001acca646acc9000008cc5000005cc70002bc500000005cb2007ca000000000ac6009c60000000006c900ac40000000004ca009b60000000006c9006ba000000000ac6002bc500000005cb20007bb5000005cb7000019cca657acb900000018bcccccb7000000000269a9620000000000000000000000|0ff01ff83ffc7ffefc3ff81ff00ff00ff00ff00ff81ffc3f7ffe3ffc1ff80ff0","pesto":"00000000000000000000000013200000000000124676531000000025789a9875300000168bbaaabaa61000038bbabbbcba73000048aabccccaa84000269accddcbab9620038aadbcdcaab973002699bbbbbbab96200048abcaabaca84000038adc99abb9630000268999bba99620000035679a97653000000012467653100000000000232100000000000000000000000|03e01ff83ffc7ffe7ffe7ffeffffffffffffffff7fff7ffe7ffe3ffc1ff807e0"};
+let ATLAS=null,ATLAS2=null;
 // en: yarı genişlik, yuk: kabartma yüksekliği, kiv: kenarların kalkması, bur: boyuna kıvrım
-function foto(ad,en,yuk,kiv=0,bur=0){const sira=Object.keys(KAB).indexOf(ad),[h,m]=KAB[ad].split('|'),a=HAFIF?2:1,n=16/a,p=[],uv=[],ix=[],dolu=(i,j)=>{for(let y=0;y<a;y++)for(let x=0;x<a;x++)if(parseInt(m.substr((j*a+y)*4,4),16)>>(15-i*a-x)&1)return true};
+function foto(ad,en,yuk,kiv=0,bur=0){const sira=Object.keys(KAB).indexOf(ad)%9,[h,m]=KAB[ad].split('|'),a=HAFIF?2:1,n=16/a,p=[],uv=[],ix=[],dolu=(i,j)=>{for(let y=0;y<a;y++)for(let x=0;x<a;x++)if(parseInt(m.substr((j*a+y)*4,4),16)>>(15-i*a-x)&1)return true};
  for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const x=i/n*2-1,z=j/n*2-1;p.push(x*en,parseInt(h[j*a*17+i*a],16)/15*yuk+kiv*(x*x+z*z)+bur*Math.sin((x-z)*2.2+.5)*(.3+Math.abs(x+z)*.5),z*en);uv.push((sira%3+i/n)/3,1-((sira/3|0)+j/n)/3)}
  for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(dolu(i,j)){const k=j*(n+1)+i;ix.push(k,k+n+1,k+1,k+1,k+n+1,k+n+2)}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return g}
 // kenarlar yumuşak kesilir; saydamlık sayfa zeminini göstermesin diye alfa toplanır (5: özel karışım, 100: topla, 201: bir, 200: sıfır)
-const FM=(roughness,clearcoat=0)=>M({map:ATLAS,emissive:C('#ffe9d2').multiplyScalar(.17),emissiveMap:ATLAS,alphaTest:.5,alphaToCoverage:true,blending:5,blendEquation:100,blendSrc:201,blendDst:200,blendSrcAlpha:201,blendDstAlpha:201,roughness,clearcoat});
+const FM=(roughness,clearcoat=0,A=ATLAS)=>M({map:A,emissive:C('#ffe9d2').multiplyScalar(.17),emissiveMap:A,alphaTest:.5,alphaToCoverage:true,blending:5,blendEquation:100,blendSrc:201,blendDst:200,blendSrcAlpha:201,blendDstAlpha:201,roughness,clearcoat});
+// kubbeli malzeme: biçim gerçek hacim, resim üstten giydirilir
+const giydir=(g,ad,en,boy)=>{const s=Object.keys(KAB).indexOf(ad)%9,P=g.attributes.position,uv=[];for(let i=0;i<P.count;i++){const x=sinir(P.getX(i)/en,-1,1)*.43,z=sinir(P.getZ(i)/boy,-1,1)*.43;uv.push((s%3+.5+x)/3,1-((s/3|0)+.5+z)/3)}g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));return g};
+const KM=(roughness,clearcoat=0)=>M({map:ATLAS2,emissive:C('#fff0dc').multiplyScalar(.30),emissiveMap:ATLAS2,roughness,clearcoat});
+const FOTO2={
+ burrata:()=>({g:giydir(topak(.48,.34,.48,3,.10),'burrata',.5,.5),m:KM(.34,.5),n:5,b:[.88,1.12],r:['#fff8ea','#fff3e0'],ara:1.35,yat:.08,y:.07}),
+ ricotta:()=>({g:giydir(topak(.29,.10,.25,14,.75,2.1,HAFIF?2:4),'ricotta',.33,.29),m:KM(.62),n:10,b:[.85,1.25],r:['#fff9ee','#fbf0dd'],ara:.72,yat:.1,y:.05}),
+ gorgonzola:()=>({g:foto('gorgonzola',.31,.12),m:FM(.5,.1,ATLAS2),n:14,b:[.8,1.2],r:['#fff8e8','#f6ecd6'],ara:.62,yat:.12,y:.06}),
+ parmesan:()=>{const k=KUR.parmesan();return{...k,g:giydir(k.g,'parmesan',.62,.62),m:KM(.6),n:18,b:[.75,1.3],r:['#fff1d2','#f3e0b8']}},
+ kabak:()=>({g:foto('kabak',.36,.06),m:FM(.45,.1,ATLAS2),n:7,b:[.9,1.12],r:['#f4f0dc','#e6e0c4'],ara:.85,yat:.16,y:.07}),
+ patlican:()=>({g:foto('patlican',.39,.07),m:FM(.42,.1,ATLAS2),n:6,b:[.88,1.1],r:['#ffffff','#efe2d2'],ara:.9,yat:.16,y:.07}),
+ biber:()=>({g:foto('biber',.37,.09,.03,.02),m:FM(.3,.4,ATLAS2),n:9,b:[.75,1.1],r:['#ffeae4','#f2d2ca'],ara:.72,yat:.18,y:.08}),
+ sogan:()=>({g:foto('sogan',.27,.045,0,.02),m:FM(.4,.2,ATLAS2),n:9,b:[.7,1.15],r:['#ffeef6','#f0d8e6'],ara:.65,yat:.18,y:.10}),
+ pesto:()=>({g:foto('pesto',.21,.05),m:FM(.32,.3,ATLAS2),n:13,b:[.7,1.25],r:['#ffffff','#eef2dc'],ara:.6,yat:.06,y:.06})
+};
 const FOTO={
  feslegen:()=>({g:foto('feslegen',.47,.07,.05,.055),m:FM(.55,.1),n:9,b:[.85,1.2],r:['#dde6cf','#cddbbd','#eaf0de'],ara:.75,yat:.16,y:.07}),
  roka:()=>({g:foto('roka',.6,.05,.05,.06),m:FM(.5),n:24,b:[.7,1.05],r:['#ffffff','#e6f0d8','#f4fae8'],ara:.32,yat:.34,y:.11}),
@@ -124,7 +139,7 @@ const FOTO={
  mantar:()=>({g:foto('mantar',.40,.075),m:FM(.5),n:19,b:[.85,1.2],r:['#ffffff','#f6ead8','#ead9c2'],ara:.72,yat:.16,y:.07}),
  pepperoni:()=>({g:foto('pepperoni',.43,.045,.045,.012),m:FM(.42,.3),n:15,b:[.92,1.08],r:['#e9d2cb','#dcc0b8','#f0dcd4'],ara:.86,yat:.08,y:.06}),
  sucuk:()=>({g:foto('sucuk',.27,.05,.02,.01),m:FM(.4,.3),n:14,b:[.88,1.1],r:['#e2cfca','#d3bcb6'],ara:.6,yat:.12,y:.075}),
- kaburga:()=>({g:foto('kaburga',.47,.17),m:FM(.42,.15),n:17,b:[.85,1.2],r:['#ffffff','#f3e3da','#ffeee4'],ara:.72,yat:.1,y:.05}),
+ kaburga:()=>({g:foto('kaburga',.47,.17),m:FM(.6),n:17,b:[.85,1.2],r:['#ffffff','#f3e3da','#ffeee4'],ara:.72,yat:.1,y:.05}),
  domates:()=>({g:foto('domates',.29,.11),m:FM(.28,.5),n:12,b:[.85,1.2],r:['#ffffff','#f4dcd6'],ara:.7,yat:.2,y:.07})
 };
 /* her malzeme: geometri, yüzey, adet, boy aralığı, renkler, ara (çakışma), yatıklık */
@@ -170,7 +185,8 @@ export async function pizzaKur(kanvas,{hafif=false,hareketsiz=false}={}){HAFIF=h
  const yan=new T.DirectionalLight('#ffc38a',.8);yan.position.set(6,3,4);if(!hafif)sh.add(yan);else gun.intensity=4;
 
  await nefes();U.uD.value=await doku(hafif?320:512);await nefes();
- {const r=await RESIM;if(r){ATLAS=new T.CanvasTexture(r);ATLAS.colorSpace=T.SRGBColorSpace;ATLAS.anisotropy=4;cz.initTexture(ATLAS)}}
+ const resimle=r=>{if(!r)return null;const t=new T.CanvasTexture(r);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;cz.initTexture(t);return t};ATLAS=resimle(await RESIM);
+ let ikinci=null;const ikinciAl=()=>ikinci??=indir('malzeme2.webp').then(r=>{ATLAS2=resimle(r)});
  const kok=new T.Group();sh.add(kok);                         // tahta + pizza
  const tahtaT=tuval(hafif?512:1024,hafif?512:1024,(c,w)=>{c.scale(w/1024,w/1024);w=1024;const r=zar(3);c.fillStyle='#8a5a33';c.fillRect(0,0,w,w);for(let y=0;y<w;y+=3){const k=fbm(3,y*.035,4);c.fillStyle=`rgba(${k>.5?'196,140,88':'70,38,18'},${Math.abs(k-.5)*1.5})`;c.fillRect(0,y,w,3)}
   c.lineWidth=1.3;for(let i=0;i<190;i++){let y=r()*w;c.strokeStyle=`rgba(58,30,14,${.08+r()*.3})`;c.beginPath();c.moveTo(0,y);for(let x=0;x<=w;x+=32)c.lineTo(x,y+(fbm(x*.004+i,i,2)-.5)*26);c.stroke()}
@@ -200,7 +216,7 @@ export async function pizzaKur(kanvas,{hafif=false,hareketsiz=false}={}){HAFIF=h
 
  /* malzemeler: her türün birden çok takımı olabilir; eski takım savrulurken yenisi aynı anda düşer, hamur hiç boş kalmaz */
  const sablon={},havuz=[];let sahne=[];
- const kalip=ad=>sablon[ad]||(sablon[ad]=(ATLAS&&FOTO[ad]||KUR[ad])());
+ const kalip=ad=>sablon[ad]||(sablon[ad]=(ATLAS&&FOTO[ad]||ATLAS2&&FOTO2[ad]||KUR[ad])());
  function takim(ad){let K=havuz.find(x=>x.ad===ad&&!x.dolu);
   if(!K&&havuz.filter(x=>x.ad===ad).length>2){K=havuz.find(x=>x.ad===ad&&giden.has(x));if(K)birak(K)}
   if(!K){const k=kalip(ad),q=new T.InstancedMesh(k.g,k.m,k.n),r=zar(ad.length*97+k.n);q.castShadow=q.receiveShadow=true;q.frustumCulled=false;q.visible=false;for(let i=0;i<k.n;i++)q.setColorAt(i,C(k.r[i%k.r.length]).offsetHSL(0,0,(r()-.5)*.05));piz.add(q);K={ad,k,q,p:[],dolu:false};havuz.push(K)}
@@ -221,12 +237,22 @@ export async function pizzaKur(kanvas,{hafif=false,hareketsiz=false}={}){HAFIF=h
  const SIFIR=new T.Matrix4().makeScale(.0001,.0001,.0001);
  const m4=new T.Matrix4(),qa=new T.Quaternion(),pv=new T.Vector3(),sv=new T.Vector3();
  // dalga: parçalar pizzanın çevresini dolanan bir sırayla kalkar (w), hemen arkasından yenileri iner
+ let zipla=null;const ek=new T.Vector3();
  function katmanYaz(K,z,cik){
-  let bitti=true;K.p.forEach((p,i)=>{let t,x,y,zz,s,don;
-   if(cik){t=sinir((z-p.w*.34-p.g*.04)/.34);if(t<1)bitti=false;const c=p.c,e=t*t*(1.6-.6*t),b=Math.hypot(c.x,c.z)||1,a=e*.9,ux=c.x/b,uz=c.z/b,r=b+e*5.2;x=(ux*Math.cos(a)-uz*Math.sin(a))*r;zz=(ux*Math.sin(a)+uz*Math.cos(a))*r;y=c.y+Math.sin(Math.min(1,t*1.1)*Math.PI*.5)*1.7;don=c.d+e*p.t*.3;s=c.s*(1-t*t*t)}
-   else{t=(z-.07-p.w*.34-p.g*.06)/.4;x=p.x;y=p.y;zz=p.z;s=p.s;don=0;if(t<1.5)bitti=false;if(t<=0)s=0;else if(t<1){y+=p.h*(1-t*t);don=(1-t)*p.t*.4;s*=Math.min(1,t*4)}else if(t<1.5){const u=(t-1)/.5;y+=Math.sin(u*Math.PI)*.1*(1-u);don=Math.sin(u*Math.PI*2)*.08*(1-u)}}
+  let bitti=true;K.p.forEach((p,i)=>{let t,x,y,zz,s,don,ez=0;   // ez: basılma (+ yassılır, - uzar)
+   if(cik){t=sinir((z-p.w*.34-p.g*.04)/.36);if(t<1)bitti=false;const c=p.c;
+    const h=sinir(t/.2),v=sinir((t-.14)/.86);ez=v>0?-.22*Math.sin(Math.min(1,v*2.2)*Math.PI)*(1-v):0;if(t<.2)ez+=.3*Math.sin(h*Math.PI);   // önce çöker, sonra fırlar
+    const e=v*v*(1.7-.7*v),b=Math.hypot(c.x,c.z)||1,a=e*1.05,ux=c.x/b,uz=c.z/b,r=b+e*5.4;x=(ux*Math.cos(a)-uz*Math.sin(a))*r;zz=(ux*Math.sin(a)+uz*Math.cos(a))*r;y=c.y+Math.sin(Math.min(1,v*1.1)*Math.PI*.5)*2.1;don=c.d+e*p.t*.32;s=c.s*(1-v*v*v)}
+   else{t=(z-.07-p.w*.34-p.g*.06)/.4;x=p.x;y=p.y;zz=p.z;s=p.s;don=0;if(t<1.7)bitti=false;
+    if(t<=0)s=0;
+    else if(t<1){const k=1-t,b=Math.hypot(x,zz)||1,q=k*k*1.5;   // dışarıdan kavis çizerek gelir
+     x+=(x/b*.8-zz/b)*q;zz+=(zz/b*.8+p.x/b)*q;y+=p.h*(1-t*t);don=k*p.t*.42;s*=yum(0,.3,t);ez=-.24*yum(.45,.95,t)}
+    else if(t<1.7){const u=(t-1)/.7,sn=Math.exp(-u*3.4);ez=.42*sn*Math.cos(u*9.5);y+=Math.max(0,Math.sin((u-.1)*5))*.13*p.s*sn;don=Math.sin(u*8)*.1*sn*(1-u)}
+    else if(zipla){const m=Math.hypot(p.x-zipla.x,p.z-zipla.z),u=(zipla.t-m*.085)/.5,g=1/(1+m*.55);   // dokunulan yerden yayılan dalga
+     if(u>0&&u<1){y+=Math.sin(u*Math.PI)*.95*g;don=Math.sin(u*Math.PI)*p.t*.09*g;ez=-.2*g*Math.sin(u*Math.PI*2)}else if(u>=1&&u<1.6){const n=(u-1)/.6;ez=.3*g*Math.exp(-n*3)*Math.cos(n*9)}}}
    const n=p.n;n.x=x;n.y=y;n.z=zz;n.s=s;n.d=don;
-   qa.setFromAxisAngle(p.e,don).multiply(p.q);pv.set(x,y,zz);sv.setScalar(Math.max(s,.0001));m4.compose(pv,qa,sv);if(p.d)m4.premultiply(DM);K.q.setMatrixAt(i,m4)});
+   ek.set(p.e.x*.6,1,p.e.z*.6).normalize();   // daha çok kendi ekseninde döner, sırtı görünmez
+   qa.setFromAxisAngle(ek,don).multiply(p.q);pv.set(x,y,zz);const S=Math.max(s,.0001);sv.set(S*(1+ez*.45),S*(1-ez),S*(1+ez*.45));m4.compose(pv,qa,sv);if(p.d)m4.premultiply(DM);K.q.setMatrixAt(i,m4)});
   K.q.instanceMatrix.needsUpdate=true;K.q.visible=true;return bitti}
  const giden=new Map();
  const ucur=()=>{for(const K of sahne){for(const p of K.p)p.c={...p.n};giden.set(K,0)}sahne=[]};
@@ -235,6 +261,10 @@ export async function pizzaKur(kanvas,{hafif=false,hareketsiz=false}={}){HAFIF=h
  /* duman */
  const dumanT=tuval(64,64,(c)=>{const g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,64,64)}),duman=[];
  if(!hareketsiz)for(let i=0;i<(hafif?4:9);i++){const s=new T.Sprite(new T.SpriteMaterial({map:dumanT,transparent:true,opacity:0,depthWrite:false}));s.userData={f:i/(hafif?4:9),x:(ham(i,3)-.5)*3.4,z:(ham(i,9)-.5)*3};sh.add(s);duman.push(s)}
+
+ /* hamur tahtaya inince kalkan un */
+ const un=[];let unT=9;if(!hareketsiz)for(let i=0,n=hafif?7:12;i<n;i++){const q=new T.Sprite(new T.SpriteMaterial({map:dumanT,color:C('#fff3dc'),transparent:true,opacity:0,depthWrite:false}));q.visible=false;q.userData={a:i/n*PI2+ham(i,21)*.5,h:.5+ham(i,33)*.7};sh.add(q);un.push(q)}
+ function unYaz(dt){if(unT>1.1)return;unT+=dt;const t=sinir(unT/1.05),e=1-Math.pow(1-t,3);for(const q of un){q.visible=t<1;const r=2.7+e*1.7*q.userData.h;q.position.set(Math.cos(q.userData.a)*r,.05+e*.55*q.userData.h,Math.sin(q.userData.a)*r);q.scale.setScalar(.7+e*2.1);q.material.opacity=.42*Math.pow(1-t,1.6)*Math.min(1,t*12)}}
 
  /* zaman çizelgesi */
  let ol=null,hedef={x:.5,y:.5,R:200,egim:40,dilim:0},s={...hedef},aci=DA-Math.PI*.4,on=false,ON=Math.PI*.4,hiz=0,tut=null,W=0,H=0,calis=false,son=0,kirli=true,bas=0;
@@ -250,22 +280,27 @@ export async function pizzaKur(kanvas,{hafif=false,hareketsiz=false}={}){HAFIF=h
  function adim(dt){
   for(const [K,z] of giden){const t=z+dt;if(katmanYaz(K,t,true))birak(K);else giden.set(K,t)}
   if(!ol)return;ol.t+=dt;const t=ol.t;
-  if(ol.f===2){const k=sinir(t/.6),e=1-Math.pow(1-k,3);U.uPey.value=0;U.uSos.value=ol.sos?yum(.36,.75,t)*.9:0;const o=.16+.84*e+Math.sin(k*Math.PI*2.4)*.07*(1-k);piz.scale.set(o,1+(1-e)*3.2,o);piz.position.y=Math.max(0,3.6*Math.sin((1-k)*Math.PI*.5)*(1-k*k));piz.rotation.y=(1-e)*9;if(k>=1){tamam();dus(ol,true)}}
+  if(ol.f===2){const k=sinir(t/.6),e=1-Math.pow(1-k,3);U.uPey.value=0;U.uSos.value=ol.sos?yum(.36,.75,t)*.9:0;const o=.16+.84*e+Math.sin(k*Math.PI*2.4)*.07*(1-k);piz.scale.set(o,1+(1-e)*3.2,o);piz.position.y=Math.max(0,3.6*Math.sin((1-k)*Math.PI*.5)*(1-k*k));piz.rotation.y=(1-e)*9;if(k>.5&&unT>2)unT=0;if(k>=1){tamam();dus(ol,true)}}
   else{const h=ol.sos?1:0,m=ol.acilis?yum(0,.3,t):yum(.05,.6,t);U.uSos.value=ol.s0+(h-ol.s0)*m;if(!ol.acilis)U.uKap.value=ol.k0+(ol.kap-ol.k0)*m;U.uPey.value=ol.p0+(1-ol.p0)*yum(.04,.42,t);
    let b=true;sahne.forEach((K,i)=>{if(!katmanYaz(K,t-ol.g-i*.025))b=false});if(b){ol=null;olay()}}
  }
  let olay=()=>{};
  function kamera(){const f=Math.tan(kam.fov*Math.PI/360),d=3.72*(H/2)/(s.R*f),e=s.egim*Math.PI/180;kam.position.set(0,Math.sin(e)*d,Math.cos(e)*d);kam.lookAt(0,0,0);kam.setViewOffset(W,H,W/2-s.x*W,H/2-s.y*H,W,H);kam.near=d*.3;kam.far=d*3;kam.updateProjectionMatrix()}
+ let vx=0,vz=0;kok.rotation.order='XZY';
  let eskiD=-1,golge=0,hareketli=true,sakin=0,tek=false,ort=.0166;
  function ciz(dt){if(!W)return;const k=hareketsiz?1:1-Math.exp(-dt*7);let fark=0;for(const a in s){const o=(hedef[a]-s[a])*k;s[a]+=o;fark+=Math.abs(o)}
   if(!tut&&!hareketsiz){aci+=hiz*dt;
    if(on){const h=DA-ON+Math.sin(bas*.45)*.16;let f=(h-aci)%PI2;if(f>Math.PI)f-=PI2;if(f<-Math.PI)f+=PI2;hiz+=(sinir(f*1.4,-3.4,3.4)-hiz)*(1-Math.exp(-dt*3))}   // açılışta dilim öne baksın
    else hiz+=(.11-hiz)*(1-Math.exp(-dt*2.2))}
-  adim(dt);
+  adim(dt);unYaz(dt);
+  {let hx=0,hz=0;if(ol&&ol.f===3&&!hareketsiz){const t=ol.t-(ol.g||0),g=Math.sin(sinir(t/1.05)*Math.PI),a=(sinir((t-.3)/.6)-.25)*PI2+aci;hx=.05*g*Math.sin(-a);hz=-.05*g*Math.cos(a)}
+   if(zipla&&zipla.t<.35){hx+=zipla.vz*.028;hz-=zipla.vx*.028}
+   vx+=((hx-kok.rotation.x)*150-vx*15)*dt;vz+=((hz-kok.rotation.z)*150-vz*15)*dt;kok.rotation.x+=vx*dt;kok.rotation.z+=vz*dt;
+   if(zipla){zipla.t+=dt;if(!ol)for(const K of sahne)katmanYaz(K,99);if(zipla.t>1.5||ol){zipla=null;if(!ol)for(const K of sahne)katmanYaz(K,99)}}}
   if(Math.abs(s.dilim-eskiD)>.0008){eskiD=s.dilim;dilimYaz(s.dilim);if(!ol)for(const K of sahne)katmanYaz(K,99)}else if(ol)dilimYaz(s.dilim);
   kok.rotation.y=aci;hm.userData.don?.value.set(Math.cos(aci),-Math.sin(aci));
   bas+=dt;for(const d of duman){const u=(bas*.13+d.userData.f)%1,g=sahne.length?1:0;d.position.set(d.userData.x+Math.sin(u*5+d.userData.f*9)*.35,.5+u*3.4,d.userData.z);d.scale.setScalar(1.1+u*2.6);d.material.opacity=Math.sin(u*Math.PI)*.055*g}
-  kamera();if((++golge&1)||!hafif||ol||giden.size||tut||Math.abs(hiz)>.35)cz.shadowMap.needsUpdate=true;hareketli=!!(ol||giden.size||tut||Math.abs(hiz)>.35||fark>.004);if(hareketli)sakin=0;else sakin+=dt;cz.render(sh,kam)}
+  kamera();if((++golge&1)||!hafif||ol||zipla||giden.size||tut||Math.abs(hiz)>.35)cz.shadowMap.needsUpdate=true;hareketli=!!(ol||zipla||giden.size||tut||Math.abs(hiz)>.35||fark>.004);if(hareketli)sakin=0;else sakin+=dt;cz.render(sh,kam)}
  function dongu(z){if(!calis)return;requestAnimationFrame(dongu);const ham=Math.min(.05,(z-son)/1000||.016);son=z;ort+=(ham-ort)*.25;const dt=ham>.034?Math.min(ham,.034):ort;ciz(dt);olc(ham)}
  // akıcılık: yavaş cihazda çözünürlüğü kademeli düşür
  const tavan=Math.min(devicePixelRatio||1,1.75);let oran=tavan,dene=0,onceOrt=0;try{const v=+localStorage.getItem('cg-oran');if(v>=1)oran=Math.min(tavan,v)}catch{}
@@ -276,14 +311,18 @@ export async function pizzaKur(kanvas,{hafif=false,hareketsiz=false}={}){HAFIF=h
   else if(dene===0&&o>.0205&&oran>1){onceOrt=o;dene=1;oran=Math.max(1,oran*(o>.034?.62:.78));boyut(W,H)}}
  function boyut(w,h){W=w;H=h;cz.setPixelRatio(oran);cz.setSize(w,h,false);if(hareketsiz)ciz(0)}
  // sürükleyerek döndür
- kanvas.addEventListener('pointerdown',e=>{tut={x:e.clientX,z:performance.now()};hiz=0;kanvas.setPointerCapture(e.pointerId)});
+ let bas0=null;const nk=new T.Vector3(),yn=new T.Vector3();
+ function dokun(cx,cy){if(ol||giden.size||hareketsiz||!sahne.length)return;const b=kanvas.getBoundingClientRect();nk.set((cx-b.left)/b.width*2-1,1-(cy-b.top)/b.height*2,.5).unproject(kam);yn.copy(nk).sub(kam.position);const k=(UST-kam.position.y)/yn.y,X=kam.position.x+yn.x*k,Z=kam.position.z+yn.z*k;if(Math.hypot(X,Z)>R*1.05)return;
+  const c=Math.cos(aci),q=Math.sin(aci);zipla={x:X*c-Z*q,z:X*q+Z*c,t:0,vx:X/R,vz:Z/R}}
+ kanvas.addEventListener('pointerup',e=>{if(bas0&&Math.hypot(e.clientX-bas0.x,e.clientY-bas0.y)<9&&performance.now()-bas0.z<350)dokun(e.clientX,e.clientY);bas0=null});
+ kanvas.addEventListener('pointerdown',e=>{tut={x:e.clientX,z:performance.now()};bas0={x:e.clientX,y:e.clientY,z:tut.z};hiz=0;kanvas.setPointerCapture(e.pointerId)});
  kanvas.addEventListener('pointermove',e=>{if(!tut)return;const d=(e.clientX-tut.x)*.0075,z=performance.now();aci+=d;hiz=hiz*.5+.5*d/Math.max(.008,(z-tut.z)/1000);tut={x:e.clientX,z};if(hareketsiz)ciz(0)});
  for(const o of['pointerup','pointercancel'])kanvas.addEventListener(o,()=>{tut=null;hiz=sinir(hiz,-7,7)});
  /* önce gölgelendiricileri derle ki ilk karede takılmasın; kalan malzemeleri boşta hazırla */
- async function hazirla(icerik){const l=oku(icerik);for(const a of[...l.ust,...(l.sos?['mozzarella']:[])]){takim(a);await nefes()}havuz.forEach(birak);try{await cz.compileAsync(sh,kam)}catch{}}
+ async function hazirla(icerik){const l=oku(icerik);if(l.ust.some(a=>FOTO2[a]))await ikinciAl();for(const a of[...l.ust,...(l.sos?['mozzarella']:[])]){takim(a);await nefes()}havuz.forEach(birak);try{await cz.compileAsync(sh,kam)}catch{}}
  // kalan malzemeleri ve yerleşimleri boş anlarda hazırla: ilk seçimde bekleme olmasın
  const bos=()=>new Promise(r=>self.requestIdleCallback?requestIdleCallback(r,{timeout:500}):setTimeout(r,70));
- async function isit(hepsi=[]){for(const a in KUR){if(havuz.some(K=>K.ad===a))continue;await bos();const K=takim(a);if(K.k.m.map)cz.initTexture(K.k.m.map);for(let i=0;i<K.k.n;i++)K.q.setMatrixAt(i,SIFIR);K.q.instanceMatrix.needsUpdate=true;K.q.visible=true;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(!sahne.includes(K)&&!giden.has(K))birak(K)}
+ async function isit(hepsi=[]){await ikinciAl();for(const a in KUR){if(havuz.some(K=>K.ad===a))continue;await bos();const K=takim(a);if(K.k.m.map)cz.initTexture(K.k.m.map);for(let i=0;i<K.k.n;i++)K.q.setMatrixAt(i,SIFIR);K.q.instanceMatrix.needsUpdate=true;K.q.visible=true;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(!sahne.includes(K)&&!giden.has(K))birak(K)}
   try{await cz.compileAsync(sh,kam)}catch{}for(const c of hepsi){await bos();yerles(listele(c))}}
- return{bilgi:()=>cz.info.render,sec,hazirla,isit,boyut,hedef:(o,an)=>{Object.assign(hedef,o);if(an)Object.assign(s,hedef);if(hareketsiz)ciz(0)},basla(){if(calis||hareketsiz)return;calis=true;son=performance.now();requestAnimationFrame(dongu)},dur(){calis=false},ittir(v){hiz=v},one(v,a){on=v;if(a!=null)ON=a;if(hareketsiz&&v)aci=DA-ON},hazir(f){olay=f},adimla(dt){ciz(dt)},aciYaz(a){aci=a}}
+ return{dokun,bilgi:()=>cz.info.render,sec,hazirla,isit,boyut,hedef:(o,an)=>{Object.assign(hedef,o);if(an)Object.assign(s,hedef);if(hareketsiz)ciz(0)},basla(){if(calis||hareketsiz)return;calis=true;son=performance.now();requestAnimationFrame(dongu)},dur(){calis=false},ittir(v){hiz=v},one(v,a){on=v;if(a!=null)ON=a;if(hareketsiz&&v)aci=DA-ON},hazir(f){olay=f},adimla(dt){ciz(dt)},aciYaz(a){aci=a}}
 }

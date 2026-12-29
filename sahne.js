@@ -68,7 +68,7 @@ async function ucBoyut(){
  const gecikti=setTimeout(yedekAc,2600);
  try{
   // iki dosya aynı anda iner
-  const [{pizzaKur}]=await Promise.all([import('./pizza3d.js?v=8'),import('./kutuphane/three.parca.js?v=8')]);
+  const [{pizzaKur}]=await Promise.all([import('./pizza3d.js?v=9'),import('./kutuphane/three.parca.js?v=9')]);
   const k=await pizzaKur(kanvas,{hafif:Math.min(innerWidth,innerHeight)<700||matchMedia('(pointer:coarse)').matches});
   k.boyut(W,TH);await k.hazirla(P[sec][2]);clearTimeout(gecikti);p3=k;yer();
   k.hazir(()=>{const ilk=!hazir;hazir=true;yer();if(ilk){if(yedekte){yedekte=false;$('yedek').hidden=true}k.isit(P.map(u=>u[2]))}});
@@ -78,5 +78,5 @@ async function ucBoyut(){
  }catch(e){console.warn('3D açılamadı, görsel gösteriliyor',e);clearTimeout(gecikti);p3=null;kanvas.style.display='none';$('ipucu').textContent='Görsel temsilidir.';yedekAc()}
 }
 const ag=navigator.connection,azVeri=ag&&(ag.saveData||/2g/.test(ag.effectiveType||''));
-if(azVeri||AZHAR){yedekAc();$('ipucu').textContent='Görsel temsilidir. ';if(!AZHAR){const b=document.createElement('button');b.type='button';b.textContent='3D pizzayı aç (yaklaşık 150 KB)';b.onclick=()=>{$('ipucu').textContent='Pizzayı sürükleyip döndürebilirsiniz. Görsel temsilidir.';ucBoyut()};$('ipucu').append(b)}}
+if(azVeri||AZHAR){yedekAc();$('ipucu').textContent='Görsel temsilidir. ';if(!AZHAR){const b=document.createElement('button');b.type='button';b.textContent='3D pizzayı aç (yaklaşık 150 KB)';b.onclick=()=>{$('ipucu').textContent='Pizzaya dokunun ya da sürükleyip döndürün. Görsel temsilidir.';ucBoyut()};$('ipucu').append(b)}}
 else requestAnimationFrame(()=>setTimeout(ucBoyut));   // önce yazı ve menü ekrana gelsin
