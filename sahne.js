@@ -18,7 +18,9 @@ function yaz(i,anim){const u=P[i];sec=i;$('pad').textContent=u[0];$('pic').textC
  zemin()}
 const zemin=()=>{const c=gec?ZEMIN[sec%ZEMIN.length]:KOYU;yapis.style.backgroundColor=c;yapis.classList.toggle('beyaz',c===BEYAZ);ustTon()}
 const ustTon=()=>$('ust').classList.toggle('dolgun',dolgun||gec);
-function pizza(i,cark){if(i===sec||doner)return;yaz(i,true);olc();yer();p3?.sec(P[i][2]);if(!cark)p3?.ittir(1.9);if(yedekte)yer()}
+function pizza(i,cark){if(i===sec||doner)return;yaz(i,true);if(!cark)p3?.ittir(1.9);
+ // yazı hemen değişir; ölçüm ve malzeme değişimi sonraki kareye kalır, dokunuş hiç takılmaz
+ requestAnimationFrame(()=>{olc();yer();requestAnimationFrame(()=>{if(sec===i)p3?.sec(P[i][2])})})}
 $('adlar').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pizza(+b.dataset.i)});
 $('adlar').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const i=(sec+d+P.length)%P.length;pizza(i);$('adlar').children[i].focus({preventScroll:true})});
 /* kararsızlar için: pizza hızla döner, isimler akar, biri düşer */
@@ -66,7 +68,7 @@ async function ucBoyut(){
  const gecikti=setTimeout(yedekAc,2600);
  try{
   // iki dosya aynı anda iner
-  const [{pizzaKur}]=await Promise.all([import('./pizza3d.js?v=6'),import('./kutuphane/three.parca.js?v=6')]);
+  const [{pizzaKur}]=await Promise.all([import('./pizza3d.js?v=7'),import('./kutuphane/three.parca.js?v=7')]);
   const k=await pizzaKur(kanvas,{hafif:Math.min(innerWidth,innerHeight)<700||matchMedia('(pointer:coarse)').matches});
   k.boyut(W,TH);await k.hazirla(P[sec][2]);clearTimeout(gecikti);p3=k;yer();
   k.hazir(()=>{const ilk=!hazir;hazir=true;yer();if(ilk){if(yedekte){yedekte=false;$('yedek').hidden=true}k.isit(P.map(u=>u[2]))}});
