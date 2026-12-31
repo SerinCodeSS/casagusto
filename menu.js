@@ -57,8 +57,8 @@ const MENU = [
   ["Brownie",175,"","≈ 400 kcal","G S Y"],["San Sebastian",250,"","≈ 450 kcal","G S Y"],["Tiramisu",225,"","≈ 400 kcal","G S Y"]]},
  {id:"hot", ad:"Sıcak İçecekler", alt:"Sıcak bir kahve molası.", uyari:"Sütsüz görünen içeceklerin ve kullanılan şurup ile sosların alerjen bilgisi için ekibimize sorun.", simge:"icecek", urunler:[
   ["Latte",150,"","≈ 150 kcal","S"],["Cappuccino",150,"","≈ 110 kcal","S"],["Caramel Latte",170,"","≈ 220 kcal","S"],["Mocha",170,"","≈ 220 kcal","S"],
-  ["White Mocha",170,"","≈ 230 kcal","S"],["Americano",130,"","≈ 3 kcal"],["Cortado",140,"","≈ 60 kcal","S"],["Flat White",160,"","≈ 120 kcal","S"],
-  ["Caramel Macchiato",170,"","≈ 200 kcal","S"],["Vanilla Latte",170,"","≈ 150 kcal","S"],["Single Espresso",90,"","≈ 3 kcal"],["Double Espresso",130,"","≈ 6 kcal"],
+  ["White Mocha",170,"","≈ 230 kcal","S"],["Americano",130,"","≈ 3 kcal"],["Cortado",120,"","≈ 60 kcal","S"],["Flat White",180,"","≈ 120 kcal","S"],
+  ["Caramel Macchiato",190,"","≈ 200 kcal","S"],["Vanilla Latte",170,"","≈ 150 kcal","S"],["Single Espresso",90,"","≈ 3 kcal"],["Double Espresso",130,"","≈ 6 kcal"],
   ["Filtre Kahve",110,"","≈ 5 kcal"],["Türk Kahvesi",90,"","≈ 5 kcal"],["Double Türk Kahvesi",130,"",""],["Çay",25,"",""]]},
  {id:"ice", ad:"Buzlu Kahveler", alt:"Buz gibi kahve keyfi.", uyari:"Sütsüz görünen içeceklerin ve kullanılan şurup ile sosların alerjen bilgisi için ekibimize sorun.", simge:"icecek", urunler:[
   ["Ice Latte",170,"","≈ 150 kcal","S"],["Ice Cappuccino",170,"","≈ 110 kcal","S"],["Ice Caramel Latte",190,"","≈ 220 kcal","S"],["Ice Mocha",190,"","≈ 220 kcal","S"],
